@@ -14,4 +14,13 @@ configuration:
   tls_key_file:
     name: TLS 私钥路径
     description: 可选自定义 TLS 私钥路径（填写相对路径时自动从 /ssl/ 目录读取；需与证书路径同时填写或同时留空）
+  pac_default_action:
+    name: PAC 默认策略
+    description: 服务端 PAC 规则未命中目标时的默认动作（direct 为直连，proxy 为走隧道；默认 direct）
+  pac_proxy:
+    name: PAC 走隧道列表
+    description: 需通过隧道访问的目标列表（每项一条，自动识别单个 IPv4、IPv4 CIDR 网段或域名，不支持 IPv6）
+  pac_direct:
+    name: PAC 强制直连列表
+    description: 始终直连的目标列表，优先级高于 PAC 走隧道列表（每项一条，支持单个 IPv4、IPv4 CIDR 网段或域名）
 

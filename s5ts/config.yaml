@@ -2,7 +2,7 @@ name: "S5Tunnel Server"
 description: "Encrypted proxy tunnel server for private network access / 安全访问内网的加密代理隧道服务端"
 url: "https://github.com/eoasmxd/s5tunnel"
 image: "ghcr.io/eoasmxd/s5ts-ha-addon-{arch}"
-version: "1.0.1"
+version: "1.0.2"
 slug: "s5ts"
 init: false
 arch:
@@ -21,6 +21,9 @@ options:
   token: "12345678"
   tls_cert_file: ""
   tls_key_file: ""
+  pac_default_action: "direct"
+  pac_proxy: []
+  pac_direct: []
 
 schema:
   bind_addr: str
@@ -28,4 +31,9 @@ schema:
   token: password
   tls_cert_file: str?
   tls_key_file: str?
+  pac_default_action: list(direct|proxy)?
+  pac_proxy:
+    - str
+  pac_direct:
+    - str
 

@@ -14,4 +14,13 @@ configuration:
   tls_key_file:
     name: TLS Private Key File
     description: Optional TLS private key path (relative paths resolve under /ssl/; must be set together with TLS Certificate File)
+  pac_default_action:
+    name: PAC Default Action
+    description: Default routing action for unmatched hosts in server PAC rules (direct or proxy; defaults to direct)
+  pac_proxy:
+    name: PAC Proxy Rules
+    description: List of targets routed through the tunnel (one IPv4 address, IPv4 CIDR, or domain per item; IPv6 is not supported)
+  pac_direct:
+    name: PAC Direct Rules
+    description: List of targets always connected directly with higher priority than PAC Proxy Rules (one IPv4 address, IPv4 CIDR, or domain per item)
 

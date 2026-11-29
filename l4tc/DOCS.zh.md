@@ -13,6 +13,7 @@
    - **`server_addr`**：L4Tunnel Server 的公网 IP 地址或域名。
    - **`server_port`**：L4Tunnel Server 的服务端口（默认 `3007`）。
    - **`token`**：连接认证令牌，需与服务端配置保持一致。
+   - **`tls_verify`**：是否使用系统默认受信任 CA 校验服务端 TLS 证书（默认 `false`；服务端使用自签名证书时请保持关闭）。
 3. 在 **`tunnels`** 列表中配置端口映射规则：
    - `name`：隧道名称（如 `ha`、`ssh`）。
    - `enabled`：是否启用该隧道映射（默认 `true`）。

@@ -17,6 +17,7 @@ Encrypted proxy tunnel server for secure remote access to private networks.
 - 🛡️ **Single Encrypted Entry Point**: Standard TLS encryption with dynamic token authentication and zero internal port exposure.
 - ⚡ **Lightweight & Fast**: Pure Go standard library implementation with low latency and minimal resource usage.
 - 🛠️ **Native UI Configuration**: Seamless configuration directly via Home Assistant app options, with optional custom TLS certificates from `/ssl/`.
+- 🧭 **Centralized PAC Routing**: Configure server-side PAC split-tunneling rules directly in the UI for automatic distribution to clients.
 
 ---
 

@@ -13,6 +13,7 @@ A Layer 4 TCP reverse proxy tunnel client.
    - **`server_addr`**: The public IP address or domain name of your L4Tunnel Server.
    - **`server_port`**: The service port of your L4Tunnel Server (default: `3007`).
    - **`token`**: The authentication password matching the server's token.
+   - **`tls_verify`**: Whether to verify the server TLS certificate using system default trusted CAs (default: `false`; keep disabled if the server uses a self-signed certificate).
 3. Configure your tunnels under **`tunnels`**:
    - `name`: Section name for the tunnel (e.g. `ha`, `ssh`).
    - `enabled`: Whether to enable this tunnel (default: `true`).
