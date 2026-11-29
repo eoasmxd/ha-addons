@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- feat: add `tls_verify` option to support verifying server TLS certificates
+
 ## 1.0.3
 
  - fix: improve work connection handshake handling and rejection

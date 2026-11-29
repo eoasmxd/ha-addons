@@ -2,7 +2,7 @@ name: "L4Tunnel Client"
 description: "Layer 4 TCP tunnel client / 四层内网穿透客户端"
 url: "https://github.com/eoasmxd/l4tunnel"
 image: "ghcr.io/eoasmxd/l4tc-ha-addon-{arch}"
-version: "1.0.3"
+version: "1.0.4"
 slug: "l4tc"
 init: false
 arch:
@@ -17,6 +17,7 @@ options:
   token: "12345678"
   log_level: "info"
   pool_count: 5
+  tls_verify: false
   tunnels:
     - name: "ha"
       enabled: true
@@ -31,6 +32,7 @@ schema:
   token: password
   log_level: list(trace|debug|info|warn|error)
   pool_count: int
+  tls_verify: bool?
   tunnels:
     - name: str
       enabled: bool?

@@ -15,6 +15,9 @@
    - **`token`**：客户端接入认证令牌（对外暴露前请务必将默认值 `12345678` 修改为强密码）。
    - **`tls_cert_file`**：可选自定义 TLS 证书路径。与私钥路径同时留空时，系统将在内存中自动生成自签名证书；填写相对路径时默认从 `/ssl/` 目录读取。
    - **`tls_key_file`**：可选自定义 TLS 私钥路径。需与 `tls_cert_file` 同时填写或同时留空；填写相对路径时默认从 `/ssl/` 目录读取。
+   - **`pac_default_action`**：服务端 PAC 规则未命中目标时的默认动作（`direct` 为直连，`proxy` 为走隧道；默认 `direct`）。
+   - **`pac_proxy`**：可选走隧道目标列表。每项填写一条，自动识别单个 IPv4、IPv4 CIDR 网段或域名（不支持 IPv6）。示例：`192.168.1.0/24`、`home.arpa`、`lan`。
+   - **`pac_direct`**：可选强制直连目标列表，优先级高于 `pac_proxy`。每项填写一条，支持单个 IPv4、IPv4 CIDR 网段或域名。注意：当 `pac_proxy` 与 `pac_direct` 均为空且 `pac_default_action` 为 `direct` 时，服务端不会生成和下发 PAC 规则。
 3. 点击 **“保存（Save）”** 并启动应用。
 
 ---
@@ -23,4 +26,5 @@
 
 - **配合 ACME Nano 使用自定义证书**：本应用以只读方式挂载了 `/ssl` 目录（`ssl:ro`）。若您使用同仓库的 **ACME Nano**（或其他写入 `/ssl/` 的证书工具）签发证书，只需在 `tls_cert_file` 和 `tls_key_file` 中直接填写相对文件名（如 `fullchain.pem` 与 `privkey.pem`）即可。
 - **无公网 IP 时配合同机 L4Tunnel Client 联动**：由于 **S5Tunnel Server** 运行在宿主机网络（`host_network: true`），而 **L4Tunnel Client** 运行在默认桥接网络，请保持 `bind_addr` 为 `0.0.0.0`，并在 **L4Tunnel Client** 的 `tunnels` 规则中将 `local_ip` 填写为 Home Assistant 宿主机的局域网 IP、`local_port` 填写为 `bind_port`（默认 `3017`），切勿填写 `127.0.0.1`。
+- **集中式 PAC 分发与合并**：客户端启动时会从服务端拉取一次 PAC 规则，并与客户端本地 `pac.ini` 规则融合生效（本地规则优先级高于服务端规则）。修改本应用中的 PAC 配置后，重启应用即可使后续客户端连接生效。
 

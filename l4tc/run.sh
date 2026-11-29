@@ -8,6 +8,7 @@ SERVER_PORT=$(jq -r '.server_port // 3007' /data/options.json)
 TOKEN=$(jq -r '.token // ""' /data/options.json)
 LOG_LEVEL=$(jq -r '.log_level // "info"' /data/options.json)
 POOL_COUNT=$(jq -r '.pool_count // 5' /data/options.json)
+TLS_VERIFY=$(jq -r 'if .tls_verify == null then false else .tls_verify end' /data/options.json)
 
 cat <<EOF > "$CONFIG_FILE"
 [common]
@@ -16,6 +17,7 @@ server_port = ${SERVER_PORT}
 token = ${TOKEN}
 log_level = ${LOG_LEVEL}
 pool_count = ${POOL_COUNT}
+tls_verify = ${TLS_VERIFY}
 
 EOF
 

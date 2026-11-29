@@ -14,6 +14,9 @@ configuration:
   pool_count:
     name: Connection Pool Size
     description: Number of pre-established tunnel connections in the pool
+  tls_verify:
+    name: Verify TLS Certificate
+    description: Whether to verify the server TLS certificate using system default trusted CAs (keep disabled when using self-signed certificates)
   tunnels:
     name: Tunnels
     description: List of TCP port forwarding tunnel rules
