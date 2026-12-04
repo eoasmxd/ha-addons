@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.7
+
+- Added configurable maximum agent execution turns and new filesystem search tools.
+- Added live streaming of agent thoughts as renderable cards in the Web UI.
+- Added session-isolated temporary workspace APIs and unified execution context handling.
+
 ## 1.0.6
 
 - Hardened Model Context Protocol (MCP) OAuth discovery and client authentication.
