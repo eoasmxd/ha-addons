@@ -2,7 +2,7 @@
 
 ## 1.0.3
 
- - feat: add warm TLS connection pool and resilient relay
+ - perf: optimize tunnel relay and timeout handling to improve connection stability
 
 ## 1.0.2
 
