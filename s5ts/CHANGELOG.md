@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+- refactor: remove `pac_default_action` option as PAC default policy is now client-only
+
 ## 1.0.3
 
  - perf: optimize tunnel relay and timeout handling to improve connection stability
