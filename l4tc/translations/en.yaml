@@ -5,6 +5,9 @@ configuration:
   server_port:
     name: Server Port
     description: The control service port of your L4Tunnel Server
+  server_sni:
+    name: Server SNI
+    description: TLS SNI hostname sent when connecting to the server (optional, defaults to Server Address if empty)
   token:
     name: Authentication Token
     description: The authentication token matching the L4Tunnel Server configuration
@@ -36,6 +39,9 @@ configuration:
       remote_port:
         name: Remote Port
         description: Public port exposed on the L4Tunnel Server
+      remote_sni:
+        name: Remote SNI
+        description: Hostnames for SNI multiplexing on the remote port (optional, comma-separated, supports *.example.com; leave empty for fallback)
       health_check:
         name: Health Check
         description: Whether to enable health check for this tunnel

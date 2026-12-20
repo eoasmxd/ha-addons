@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8
+
+- feat: add `bind_sni` and `forwards` options for single-port TLS SNI multiplexing and static forwarding
+
 ## 1.0.6
 
 - refactor: remove `pac_default_action` option as PAC default policy is now client-only

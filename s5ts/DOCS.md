@@ -4,7 +4,7 @@
 
 An encrypted proxy tunnel server for accessing your Home Assistant instance and local network services without exposing internal ports to the public internet.
 
-> **Prerequisites**: Connect using **S5Tunnel Client (`s5tc`)** or the Windows tray app **S5Tunnel GUI (`s5tc-gui.exe`)** on your remote device. For client setup, PAC routing rules, and Nginx `stream` SNI multiplexing guides, see [s5tunnel on GitHub](https://github.com/eoasmxd/s5tunnel).
+> **Prerequisites**: Connect using **S5Tunnel Client** (desktop or Android app). For client setup, PAC routing rules, and single-port SNI multiplexing guides, see [S5Tunnel on GitHub](https://github.com/eoasmxd/s5tunnel).
 
 ### Quick Start
 
@@ -12,11 +12,18 @@ An encrypted proxy tunnel server for accessing your Home Assistant instance and 
 2. Adjust the server settings as needed:
    - **`bind_addr`**: IP address to listen on (default: `0.0.0.0`).
    - **`bind_port`**: Listening port (default: `3017`).
+   - **`bind_sni`**: SNI hostnames matched by the server tunnel itself (optional, comma-separated, supports `*.example.com`; leave empty for fallback).
    - **`token`**: Authentication password required for clients (change the default `12345678` to a strong token before exposing publicly).
    - **`tls_cert_file`**: Optional TLS certificate path. Leave both certificate and key empty to auto-generate an in-memory self-signed certificate. Relative paths resolve under `/ssl/`.
    - **`tls_key_file`**: Optional TLS private key path. Must be configured together with `tls_cert_file` (or both left empty). Relative paths resolve under `/ssl/`.
    - **`pac_proxy`**: Optional list of targets routed through the tunnel. Enter one IPv4 address, IPv4 CIDR, or domain per item (IPv6 is not supported). Example: `192.168.1.0/24`, `home.arpa`, `lan`.
    - **`pac_direct`**: Optional list of targets always connected directly, taking higher priority than `pac_proxy`. Enter one IPv4 address, IPv4 CIDR, or domain per item. Note: if both `pac_proxy` and `pac_direct` are empty, the server will not distribute PAC rules.
+   - **`forwards`**: Optional list of static SNI forwarding rules sharing the server listening port.
+     - `name`: Unique rule name.
+     - `enabled`: Whether to enable this rule (default: `true`).
+     - `bind_sni`: SNI hostnames to match (optional, comma-separated, supports `*.example.com`; leave empty for fallback).
+     - `target_addr`: Target IP or domain (required).
+     - `target_port`: Target service port (required).
 3. Click **Save** and start the app.
 
 ---

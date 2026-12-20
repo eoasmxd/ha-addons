@@ -5,6 +5,9 @@ configuration:
   bind_port:
     name: Bind Port
     description: Listening port for incoming S5Tunnel Client connections (default 3017)
+  bind_sni:
+    name: Server SNI
+    description: SNI hostnames matched by the server tunnel itself (optional, comma-separated, supports *.example.com; leave empty for fallback)
   token:
     name: Authentication Token
     description: Shared authentication token required for clients (must match S5Tunnel Client; change the default before public exposure)
@@ -20,4 +23,23 @@ configuration:
   pac_direct:
     name: PAC Direct Rules
     description: List of targets always connected directly with higher priority than PAC Proxy Rules (one IPv4 address, IPv4 CIDR, or domain per item)
+  forwards:
+    name: Static SNI Forwards
+    description: List of static rules forwarding external traffic by SNI on the server listening port
+    fields:
+      name:
+        name: Rule Name
+        description: Unique identifier name for the static forward rule
+      enabled:
+        name: Enabled
+        description: Whether to enable this static forward rule
+      bind_sni:
+        name: Match SNI
+        description: SNI hostnames to match (optional, comma-separated, supports *.example.com; leave empty for fallback)
+      target_addr:
+        name: Target Address
+        description: Target IP address or domain to forward traffic to
+      target_port:
+        name: Target Port
+        description: Target service port to forward traffic to
 

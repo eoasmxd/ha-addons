@@ -13,6 +13,7 @@ trim_whitespace() {
 
 BIND_ADDR=$(trim_whitespace "$(jq -r '.bind_addr // "0.0.0.0"' /data/options.json)")
 BIND_PORT=$(jq -r '.bind_port // 3017' /data/options.json)
+BIND_SNI=$(trim_whitespace "$(jq -r '.bind_sni // ""' /data/options.json)")
 TOKEN=$(jq -r '.token // ""' /data/options.json)
 TLS_CERT_FILE=$(trim_whitespace "$(jq -r '.tls_cert_file // ""' /data/options.json)")
 TLS_KEY_FILE=$(trim_whitespace "$(jq -r '.tls_key_file // ""' /data/options.json)")
@@ -64,8 +65,13 @@ cat <<EOF > "$CONFIG_FILE"
 [common]
 bind_addr = ${BIND_ADDR}
 bind_port = ${BIND_PORT}
-token = ${TOKEN}
 EOF
+
+if [ -n "$BIND_SNI" ]; then
+    echo "bind_sni = ${BIND_SNI}" >> "$CONFIG_FILE"
+fi
+
+echo "token = ${TOKEN}" >> "$CONFIG_FILE"
 
 if [ -n "$TLS_CERT_FILE" ] && [ -n "$TLS_KEY_FILE" ]; then
     cat <<EOF >> "$CONFIG_FILE"
@@ -73,6 +79,34 @@ tls_cert_file = ${TLS_CERT_FILE}
 tls_key_file = ${TLS_KEY_FILE}
 EOF
 fi
+
+FORWARD_COUNT=$(jq '.forwards // [] | length' /data/options.json)
+for (( i=0; i<$FORWARD_COUNT; i++ )); do
+    ENABLED=$(jq -r ".forwards[$i].enabled" /data/options.json)
+    if [ "$ENABLED" = "false" ]; then
+        continue
+    fi
+
+    NAME=$(trim_whitespace "$(jq -r ".forwards[$i].name // \"\"" /data/options.json)")
+    FWD_BIND_SNI=$(trim_whitespace "$(jq -r ".forwards[$i].bind_sni // \"\"" /data/options.json)")
+    TARGET_ADDR=$(trim_whitespace "$(jq -r ".forwards[$i].target_addr // \"\"" /data/options.json)")
+    TARGET_PORT=$(jq -r ".forwards[$i].target_port" /data/options.json)
+
+    if [ -z "$TARGET_ADDR" ]; then
+        echo "[ERROR] target_addr cannot be empty in forward [${NAME}]." >&2
+        exit 1
+    fi
+
+    {
+        echo ""
+        echo "[forward.${NAME}]"
+        if [ -n "$FWD_BIND_SNI" ]; then
+            echo "bind_sni = ${FWD_BIND_SNI}"
+        fi
+        echo "target_addr = ${TARGET_ADDR}"
+        echo "target_port = ${TARGET_PORT}"
+    } >> "$CONFIG_FILE"
+done
 
 rm -f "$PAC_FILE"
 if [ "${#PAC_PROXY_RULES[@]}" -gt 0 ] || [ "${#PAC_DIRECT_RULES[@]}" -gt 0 ]; then

@@ -14,10 +14,11 @@
 
 ### ✨ 核心特性
 
-- ⚡ **四层 TCP 转发**：纯四层 TCP 转发，兼具低延迟与低资源开销。
-- 🛠️ **原生图形化配置**：直接通过 Home Assistant 应用选项完成配置，开箱即用。
+- ⚡ **纯四层 TCP 转发**：零七层解析开销，低延迟、低资源占用，原生兼容 WebSocket 与端到端 TLS。
+- 🌐 **端口 SNI 复用**：支持按 TLS SNI 复用服务端同一端口，轻松与控制通道及其他 HTTPS/TLS 服务共享端口。
+- 🔒 **标准 TLS 加密与认证**：全链路强制 TLS 传输，支持 `token` 接入鉴权与可选服务端证书校验。
 
 ---
 
-> 🔗 上游项目仓库：[l4tunnel](https://github.com/eoasmxd/l4tunnel)
+> 🔗 上游项目仓库：[L4Tunnel](https://github.com/eoasmxd/l4tunnel)
 
