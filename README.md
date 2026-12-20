@@ -10,12 +10,12 @@ Home Assistant Apps repository.
 
 ## 📦 App List
 
-| App | Description | Supported Architectures | Repository |
-| :--- | :--- | :--- | :--- |
-| **[Freya](./freya)** | Lightweight AI agent system with Home Assistant entity state awareness and device control | `amd64` / `aarch64` | [freya](https://github.com/eoasmxd/freya) |
-| **[L4Tunnel Client](./l4tc)** | Layer 4 TCP tunnel client | `amd64` / `aarch64` | [l4tunnel](https://github.com/eoasmxd/l4tunnel) |
-| **[S5Tunnel Server](./s5ts)** | Encrypted proxy tunnel server for private network access | `amd64` / `aarch64` | [s5tunnel](https://github.com/eoasmxd/s5tunnel) |
-| **[ACME Nano (Let's Encrypt)](./acme-nano)** | Zero-dependency, auditable Let's Encrypt DNS-01 SSL certificate client | `amd64` / `aarch64` | [acme-nano](https://github.com/eoasmxd/acme-nano) |
+| App | Description | Repository |
+| :--- | :--- | :--- |
+| **[Freya](./freya)** | Lightweight AI agent system with Home Assistant entity state awareness and device control | [Freya](https://github.com/eoasmxd/freya) |
+| **[L4Tunnel Client](./l4tc)** | Layer 4 TCP tunnel client | [L4Tunnel](https://github.com/eoasmxd/l4tunnel) |
+| **[S5Tunnel Server](./s5ts)** | Encrypted proxy tunnel server for private network access | [S5Tunnel](https://github.com/eoasmxd/s5tunnel) |
+| **[ACME Nano (Let's Encrypt)](./acme-nano)** | Zero-dependency, auditable Let's Encrypt DNS-01 SSL certificate client | [ACME Nano](https://github.com/eoasmxd/acme-nano) |
 
 ---
 

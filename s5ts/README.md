@@ -16,10 +16,10 @@ Encrypted proxy tunnel server for secure remote access to private networks.
 
 - 🛡️ **Single Encrypted Entry Point**: Standard TLS encryption with dynamic token authentication and zero internal port exposure.
 - ⚡ **Lightweight & Fast**: Pure Go standard library implementation with low latency and minimal resource usage.
-- 🛠️ **Native UI Configuration**: Seamless configuration directly via Home Assistant app options, with optional custom TLS certificates from `/ssl/`.
+- 🌐 **Single-Port SNI Multiplexing**: Share the listening port by TLS SNI and statically forward other hostnames or fallback traffic to local or LAN services.
 - 🧭 **Centralized PAC Routing**: Configure server-side PAC split-tunneling rules directly in the UI for automatic distribution to clients.
 
 ---
 
-> 🔗 Upstream Repository: [s5tunnel](https://github.com/eoasmxd/s5tunnel)
+> 🔗 Upstream Repository: [S5Tunnel](https://github.com/eoasmxd/s5tunnel)
 

@@ -14,9 +14,10 @@ Layer 4 TCP reverse proxy tunnel client.
 
 ### ✨ Key Features
 
-- ⚡ **TCP Tunneling**: Pure Layer 4 TCP forwarding with low latency and low resource overhead.
-- 🛠️ **Native UI Configuration**: Seamless configuration directly via Home Assistant app options.
+- ⚡ **Pure Layer-4 TCP Forwarding**: Zero Layer-7 parsing overhead with low latency, minimal resource usage, and native compatibility with WebSocket and end-to-end TLS.
+- 🌐 **Port SNI Multiplexing**: Multiplex a single server port by TLS SNI to share ports effortlessly with the control channel and other HTTPS/TLS services.
+- 🔒 **Standard TLS & Authentication**: Mandatory TLS transport with `token` authentication and optional server certificate verification.
 
 ---
 
-> 🔗 Upstream Repository: [l4tunnel](https://github.com/eoasmxd/l4tunnel)
+> 🔗 Upstream Repository: [L4Tunnel](https://github.com/eoasmxd/l4tunnel)

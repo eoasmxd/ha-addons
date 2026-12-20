@@ -5,6 +5,9 @@ configuration:
   bind_port:
     name: 监听端口
     description: 接收 S5Tunnel Client 连接的服务端口（默认 3017）
+  bind_sni:
+    name: 服务端 SNI
+    description: 服务端隧道自身响应的 SNI 域名列表（可选，逗号分隔，支持 *.example.com；留空表示兜底路由）
   token:
     name: 认证令牌
     description: 客户端接入所需的共享认证令牌（需与客户端配置保持一致；对外暴露前请务必修改默认值）
@@ -20,4 +23,23 @@ configuration:
   pac_direct:
     name: PAC 强制直连列表
     description: 始终直连的目标列表，优先级高于 PAC 走隧道列表（每项一条，支持单个 IPv4、IPv4 CIDR 网段或域名）
+  forwards:
+    name: 同端口静态转发
+    description: 在服务端监听端口上按 SNI 转发外部流量的静态规则列表
+    fields:
+      name:
+        name: 规则名称
+        description: 静态转发规则的唯一标识名称
+      enabled:
+        name: 启用
+        description: 是否启用该条静态转发规则
+      bind_sni:
+        name: 匹配 SNI
+        description: 匹配的 SNI 域名列表（可选，逗号分隔，支持 *.example.com；留空表示兜底路由）
+      target_addr:
+        name: 目标地址
+        description: 转发目标主机的 IP 地址或域名
+      target_port:
+        name: 目标端口
+        description: 转发目标服务的端口号
 
