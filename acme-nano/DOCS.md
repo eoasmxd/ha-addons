@@ -4,7 +4,7 @@
 
 A zero-dependency, auditable Let's Encrypt DNS-01 SSL certificate client for Home Assistant.
 
-> **Upstream Project**: For protocol details and standalone binaries, see [acme-nano on GitHub](https://github.com/eoasmxd/acme-nano).
+> **Upstream Project**: For protocol details and standalone binaries, see [ACME Nano on GitHub](https://github.com/eoasmxd/acme-nano).
 
 ### Quick Start
 

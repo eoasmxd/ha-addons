@@ -14,11 +14,10 @@ Zero-dependency, auditable Let's Encrypt DNS-01 SSL certificate client.
 
 ### ✨ Key Features
 
-- 🔒 **Zero-Dependency Core**: Powered by `acme-nano` built strictly on Go's standard library for easy security auditing.
+- 🔒 **Zero-Dependency Core**: Built strictly on Go's standard library with no third-party dependencies for easy security auditing.
 - 🌐 **Multi-Domain & Wildcard Support**: Configure multiple certificate groups and request apex + wildcard domains (e.g. `example.com,*.example.com`) with serial DNS-01 challenge execution.
 - 🔁 **Automatic Idempotent Renewal**: Periodically checks configured certificates and renews them automatically before expiry when fewer than 30 days remain.
-- 🛠️ **Native UI Configuration**: Manage DNS provider credentials and certificate lists directly from the Home Assistant Configuration tab.
 
 ---
 
-> 🔗 Upstream Repository: [acme-nano](https://github.com/eoasmxd/acme-nano)
+> 🔗 Upstream Repository: [ACME Nano](https://github.com/eoasmxd/acme-nano)
