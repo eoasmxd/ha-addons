@@ -1,0 +1,26 @@
+configuration:
+  dns_provider:
+    name: DNS 服务商
+    description: 用于更新 A 与 AAAA 解析记录的 DNS 服务商
+  dns_id:
+    name: DNS API ID
+    description: 服务商所需的 API ID 或 Key ID（无需填写的厂商留空即可）
+  dns_secret:
+    name: DNS API 密钥
+    description: 对应服务商的 API Secret 或 Token 密钥
+  dns_zone:
+    name: 解析区域（DNS Zone）
+    description: 目标 DNS 解析区域、Zone ID 或主域名（DuckDNS 可留空自动提取）
+  domains:
+    name: 域名列表
+    description: 逗号分隔的待更新域名列表（例如 example.com,home.example.com）
+  ipv4_url:
+    name: IPv4 探测地址
+    description: 返回纯文本公网 IPv4 地址的 HTTPS 接口（例如 https://ipv4.icanhazip.com/），填入即启用 A 记录更新，留空则不更新
+  ipv6_url:
+    name: IPv6 探测地址
+    description: 返回纯文本公网 IPv6 地址的 HTTPS 接口（例如 https://ipv6.icanhazip.com/），填入即启用 AAAA 记录更新，留空则不更新
+  check_interval:
+    name: 轮询间隔
+    description: 公网 IP 检查周期，支持 Go Duration 格式（如 30s、5m、1h），默认 5m，设为 0 时仅执行单次后退出
+

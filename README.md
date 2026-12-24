@@ -16,6 +16,7 @@ Home Assistant Apps repository.
 | **[L4Tunnel Client](./l4tc)** | Layer 4 TCP tunnel client | [L4Tunnel](https://github.com/eoasmxd/l4tunnel) |
 | **[S5Tunnel Server](./s5ts)** | Encrypted proxy tunnel server for private network access | [S5Tunnel](https://github.com/eoasmxd/s5tunnel) |
 | **[ACME Nano (Let's Encrypt)](./acme-nano)** | Zero-dependency, auditable Let's Encrypt DNS-01 SSL certificate client | [ACME Nano](https://github.com/eoasmxd/acme-nano) |
+| **[DDNS Nano](./ddns-nano)** | Zero-dependency, auditable DDNS client with independent IPv4/IPv6 control | [DDNS Nano](https://github.com/eoasmxd/ddns-nano) |
 
 ---
 

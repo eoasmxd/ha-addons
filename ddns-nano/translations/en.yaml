@@ -1,0 +1,26 @@
+configuration:
+  dns_provider:
+    name: DNS Provider
+    description: DNS provider used for updating A and AAAA DNS records
+  dns_id:
+    name: DNS API ID
+    description: API ID or Key ID required by your DNS provider (leave empty if not applicable)
+  dns_secret:
+    name: DNS API Secret
+    description: API Secret or Token required by your DNS provider
+  dns_zone:
+    name: DNS Zone
+    description: Target DNS zone, Zone ID, or root domain for your DNS provider (optional for DuckDNS)
+  domains:
+    name: Domains
+    description: Comma-separated list of domains to update (e.g. example.com,home.example.com)
+  ipv4_url:
+    name: IPv4 Probe URL
+    description: HTTPS URL returning your plain-text public IPv4 address (e.g. https://ipv4.icanhazip.com/); leave empty to disable A record updates
+  ipv6_url:
+    name: IPv6 Probe URL
+    description: HTTPS URL returning your plain-text public IPv6 address (e.g. https://ipv6.icanhazip.com/); leave empty to disable AAAA record updates
+  check_interval:
+    name: Check Interval
+    description: Polling interval in Go duration format (e.g. 30s, 5m, 1h); defaults to 5m, or set 0 for a single run
+
